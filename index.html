@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Cuadro de Mando · Instructor de IA</title>
+
+  <!-- Chart.js (CDN fiable) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f6f9;
+      margin: 0;
+      color: #222;
+    }
+
+    header {
+      background: #1f3c88;
+      color: white;
+      padding: 24px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    header p {
+      margin-top: 8px;
+      font-size: 14px;
+      opacity: 0.9;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 32px;
+    }
+
+    .kpi {
+      background: white;
+      padding: 24px;
+      margin-bottom: 32px;
+      border-radius: 6px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .kpi h2 {
+      margin-top: 0;
+      color: #1f3c88;
+    }
+
+    .kpi-content {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    canvas {
+      width: 100% !important;
+      height: 300px !important;
+    }
+
+    .analysis {
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .analysis strong {
+      display: block;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: #666;
+      padding: 24px;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Cuadro de Mando · Proyecto Instructor de IA</h1>
+  <p>Dashboard demostrativo orientado a toma de decisiones</p>
+</header>
+
+<div class="container">
+
+  <!-- KPI 1 -->
+  <div class="kpi">
+    <h2>KPI 1 · Sesiones impartidas</h2>
+    <div class="kpi-content">
+      <canvas id="sessionsChart"></canvas>
+      <div class="analysis">
+        <strong>Qué estoy viendo</strong>
+        Crecimiento progresivo del número de sesiones impartidas.
+
+        <strong>Decisión que soporta</strong>
+        Determinar si el proyecto tiene tracción suficiente para escalar la oferta formativa.
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI 2 -->
+  <div class="kpi">
+    <h2>KPI 2 · Valoración media</h2>
+    <div class="kpi-content">
+      <canvas id="ratingChart"></canvas>
+      <div class="analysis">
+        <strong>Qué estoy viendo</strong>
+        Valoraciones altas y estables por parte de los participantes.
+
+        <strong>Decisión que soporta</strong>
+        Confirmar la calidad del contenido o detectar necesidad de ajustes metodológicos.
+      </div>
+    </div>
+  </div>
+
+  <!-- KPI 3 -->
+  <div class="kpi">
+    <h2>KPI 3 · Propuestas aceptadas</h2>
+    <div class="kpi-content">
+      <canvas id="conversionChart"></canvas>
+      <div class="analysis">
+        <strong>Qué estoy viendo</strong>
+        Incremento gradual de propuestas formativas aceptadas.
+
+        <strong>Decisión que soporta</strong>
+        Evaluar la viabilidad profesional y económica del proyecto.
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  Dashboard demostrativo · Datos simulados
+</footer>
+
+<script>
+  const meses = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio"];
+
+  new Chart(document.getElementById("sessionsChart"), {
+    type: "line",
+    data: {
+      labels: meses,
+      datasets: [{
+        label: "Sesiones impartidas",
+        data: [1, 2, 3, 4, 5, 6],
+        borderColor: "#1f3c88",
+        backgroundColor: "rgba(31,60,136,0.15)",
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true
+    }
+  });
+
+  new Chart(document.getElementById("ratingChart"), {
+    type: "line",
+    data: {
+      labels: meses,
+      datasets: [{
+        label: "Valoración media",
+        data: [8.2, 8.5, 8.7, 9.0, 9.2, 9.4],
+        borderColor: "#3a9d23",
+        backgroundColor: "rgba(58,157,35,0.15)",
+        tension: 0.3
+      }]
+    },
+    options: {
+      responsive: true,
+      scales: {
+        y: { min: 7, max: 10 }
+      }
+    }
+  });
+
+  new Chart(document.getElementById("conversionChart"), {
+    type: "bar",
+    data: {
+      labels: meses,
+      datasets: [{
+        label: "Propuestas aceptadas",
+        data: [0, 0, 1, 1, 2, 3],
+        backgroundColor: "#f0a500"
+      }]
+    },
+    options: {
+      responsive: true
+    }
+  });
+</script>
+
+</body>
+</html>
